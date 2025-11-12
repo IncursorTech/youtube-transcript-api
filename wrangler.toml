@@ -1,0 +1,20 @@
+name = "youtube-transcript-api"
+main = "index.ts"
+compatibility_date = "2024-05-01"
+
+# Add any bindings (KV, R2, D1, etc.) or environment variables here if needed in the future
+# [vars]
+# MY_VARIABLE = "example_value"
+
+compatibility_flags = ["nodejs_compat"]
+
+# Rate limiting configuration (Open Beta)
+[[unsafe.bindings]]
+name = "RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+[observability]
+enabled = true
+head_sampling_rate = 1

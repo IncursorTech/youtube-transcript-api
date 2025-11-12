@@ -1,0 +1,30 @@
+{
+  "name": "youtube-transcript-api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch server.ts",
+    "build": "tsc --project tsconfig.server.json",
+    "start": "node dist/server.js",
+    "docker:build": "docker build -t youtube-transcript-api .",
+    "docker:run": "docker run -p 3000:3000 youtube-transcript-api",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "cf:deploy": "wrangler deploy",
+    "cf:dev": "wrangler dev",
+    "cf:typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "hono": "^4.4.0",
+    "youtubei.js": "^13.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240502.0",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.4.5",
+    "wrangler": "^4.46.0"
+  }
+}
